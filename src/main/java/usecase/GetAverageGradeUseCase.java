@@ -29,6 +29,15 @@ public final class GetAverageGradeUseCase {
         // TODO Task 3a: Complete the logic of calculating the average course grade for
         //              your team members. Hint: the getGrades method might be useful.
 
+        for (String member : team.getMembers()) {
+            Grade[] grades = gradeDataBase.getGrades(member);
+            for (Grade grade : grades) {
+                if (grade.getCourse().equals(course)) {
+                    sum += grade.getGrade();
+                    count++;
+                }
+            }
+        }
         if (count == 0) {
             return 0;
         }
